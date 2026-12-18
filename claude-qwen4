@@ -1,0 +1,21 @@
+#!/bin/sh
+# claude-qwen4: Claude Code on the local Qwen4-35B-A3B that Basalt serves.
+# Everything here applies to this one process. Plain `claude` and ~/.claude/settings.json are untouched.
+B=http://127.0.0.1:8080
+M=${QWEN4_MODEL:-qwen4}   # another alias in ~/basalt/basalt_config.json
+curl -sf -m 3 "$B/health" >/dev/null || {
+  echo "Basalt is not running. Start it in another terminal, then run this again:" >&2
+  echo "  basalt serve --config ~/basalt/basalt_config.json" >&2
+  exit 1
+}
+export ANTHROPIC_BASE_URL="$B"
+export ANTHROPIC_AUTH_TOKEN=local   # dummy value: sent in place of your Claude login, which never reaches the local server
+export ANTHROPIC_CUSTOM_MODEL_OPTION=$M   # the row in /model
+export ANTHROPIC_CUSTOM_MODEL_OPTION_NAME="Qwen4 35B $M (local, Basalt)"
+# Basalt answers 404 to a Claude model name, so every alias a subagent or background task may ask for means $M.
+export ANTHROPIC_DEFAULT_HAIKU_MODEL=$M ANTHROPIC_DEFAULT_SONNET_MODEL=$M ANTHROPIC_DEFAULT_OPUS_MODEL=$M ANTHROPIC_DEFAULT_FABLE_MODEL=$M
+export CLAUDE_CODE_SUBAGENT_MODEL=$M
+export CLAUDE_CODE_MAX_CONTEXT_TOKENS=131072   # keep equal to qwen4's "max-context" in ~/basalt/basalt_config.json
+# Enter in /model saves the row to ~/.claude/settings.json as the default of every session, normal ones included.
+[ -t 1 ] && echo "Local Qwen4 session. In /model press s (this session only), not Enter." >&2
+exec claude --model $M "$@"

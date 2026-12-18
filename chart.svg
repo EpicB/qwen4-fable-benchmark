@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="Inter, Helvetica, Arial, sans-serif">
+  <rect width="1200" height="675" fill="#ffffff"/>
+  <text x="80" y="95" font-size="38" font-weight="700" fill="#111">Base Qwen4-35B-A3B beat its coding fine-tune: 34 vs 17</text>
+  <text x="80" y="140" font-size="24" fill="#555">34 Python exercises (Aider polyglot), solved agentically on one 16 GB GPU</text>
+  <text x="80" y="245" font-size="26" font-weight="600" fill="#111">Base model</text>
+  <rect x="80" y="262" width="1000" height="64" rx="6" fill="#2563eb"/>
+  <text x="1095" y="306" font-size="32" font-weight="700" fill="#111">34</text>
+  <text x="80" y="360" font-size="20" fill="#555">avg 8.7 turns · 62 s per exercise · never hit the turn limit</text>
+  <text x="80" y="445" font-size="26" font-weight="600" fill="#111">Fable-5-Coder LoRA fine-tune</text>
+  <rect x="80" y="462" width="1000" height="64" rx="6" fill="#e5e7eb"/>
+  <rect x="80" y="462" width="500" height="64" rx="6" fill="#dc2626"/>
+  <text x="595" y="506" font-size="32" font-weight="700" fill="#111">17</text>
+  <text x="80" y="560" font-size="20" fill="#555">16 of 17 failures used all 40 turns · solved nothing the base missed</text>
+  <text x="80" y="630" font-size="18" fill="#888">One run per model, same quantization, harness and limits. Data and scripts: github.com/EpicB/qwen4-fable-benchmark</text>
+</svg>
